@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+data/run.log
+data/discovery.json
+data/*.db
+data/*.db.gz

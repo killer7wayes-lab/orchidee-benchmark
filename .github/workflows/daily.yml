@@ -1,0 +1,61 @@
+name: Daily competitor scrape
+
+on:
+  schedule:
+    - cron: "43 4 * * *"      # every day ~05:43 Tunis time
+  workflow_dispatch: {}        # "Run workflow" button for a manual run
+  push:                        # also runs when the code or the competitor list is changed
+    branches: [main]
+    paths: ["**.py", "competitors.yaml", "requirements.txt", ".github/workflows/daily.yml"]
+
+concurrency:
+  group: scrape
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      # The history database is kept as a file on the "data" release (compressed), not in
+      # the repo: GitHub refuses files over 100 MB and the history grows every day.
+      - name: Restore database
+        run: |
+          mkdir -p data
+          if gh release download data -p orchidee.db.gz -D data --clobber; then
+            gunzip -f data/orchidee.db.gz
+          else
+            echo "No saved database yet: starting a new one"
+          fi
+          ls -la data
+      - name: Scrape boxes + ads
+        env:
+          PRICE_MINUTES: "30"
+        run: python run_daily.py
+      - name: Save database
+        run: |
+          gzip -kf data/orchidee.db
+          gh release view data > /dev/null 2>&1 || gh release create data --title "Database (orchidee.db)" --notes "History database, updated by the daily job. Kept here because it grows every day."
+          gh release upload data data/orchidee.db.gz --clobber
+      - name: Save results to the repo
+        run: |
+          git config user.name "orchidee-bot"
+          git config user.email "orchidee-bot@users.noreply.github.com"
+          git add -A data docs
+          git commit -m "Daily data $(date +%F)" || echo "nothing to commit"
+          git pull --rebase -X theirs || true
+          git push

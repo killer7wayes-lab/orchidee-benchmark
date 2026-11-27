@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille concurrence · Maison L'Orchidée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;600&display=swap">
+<style>
+:root{--bg:#F8F3EA;--panel:#FFFDF8;--ink:#2B241C;--muted:#74685C;--line:#E6DCCB;--dark:#16120E;--gold:#B08A3E;--gold-soft:#F1E6CC;--teal:#3F7F87;--teal-soft:#DCEDEF;--red:#A8452F;--red-soft:#F6E1DA;--green:#3F7A4E;--green-soft:#E1F0E3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",Cairo,system-ui,sans-serif}
+a{color:var(--teal)}
+header{background:var(--dark);color:#F8F3EA;padding:22px 16px 0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font:700 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:0;letter-spacing:.2px}
+.sub{color:#CDBFAA;font-size:13px;margin:4px 0 16px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{background:none;border:0;color:#CDBFAA;font:500 14px Inter,sans-serif;padding:10px 14px;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--ink)}
+main{padding:20px 0 60px}
+section{display:none}
+section.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font:700 28px/1.1 "Cormorant Garamond",serif}
+.kpi span{color:var(--muted);font-size:13px}
+h2{font:700 22px/1.2 "Cormorant Garamond",serif;margin:26px 0 10px}
+.note{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#F3EBDD;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto;border-radius:14px}
+.own td{background:#FBF5E6}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--gold-soft);color:#6E5520;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.you{background:var(--dark);color:#F8F3EA}
+.tag.new{background:var(--green-soft);color:var(--green)}
+.tag.teal{background:var(--teal-soft);color:#2D5F66}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+select,input[type=search]{font:14px Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);max-width:100%}
+.chip{font:500 13px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 11px;border-radius:99px;cursor:pointer}
+.chip.on{background:var(--dark);color:#F8F3EA;border-color:var(--dark)}
+label.chk{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.own{border:2px solid var(--gold)}
+.card .img{aspect-ratio:1/1;background:#EFE6D6;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .who{font-weight:600}
+.card .meta{font-size:12px;color:var(--muted)}
+.card .txt{font-size:13px;white-space:pre-line;max-height:7.5em;overflow:hidden;unicode-bidi:plaintext}
+.card .txt.open{max-height:none}
+.more{background:none;border:0;color:var(--teal);font-size:12px;padding:0;cursor:pointer;align-self:flex-start}
+.card .links{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:auto;padding-top:6px}
+.price{font:700 20px/1.1 "Cormorant Garamond",serif}
+.price s{color:var(--muted);font-size:15px;margin-left:6px}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.ok{color:var(--green)} .ko{color:var(--red)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+@media (max-width:600px){h1{font-size:25px}.kpi b{font-size:24px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Veille concurrence · Maison L'Orchidée</h1>
+  <div class="sub" id="updated"></div>
+  <nav id="tabs">
+    <button data-t="overview" class="on">Vue d'ensemble</button>
+    <button data-t="ads">Publicités actives</button>
+    <button data-t="boxes">Coffrets &amp; prix</button>
+    <button data-t="stopped">Publicités arrêtées</button>
+    <button data-t="status">État de la collecte</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="overview" class="on">
+    <div class="kpis" id="kpis"></div>
+    <h2>Concurrents suivis</h2>
+    <p class="note">Publicités Meta actives en Tunisie aujourd'hui, et coffrets vendus en ligne. Nouvelles = lancées dans les 7 derniers jours.</p>
+    <div class="tablewrap"><table id="shopsTable"></table></div>
+    <h2>Autres pâtisseries et traiteurs qui font de la publicité</h2>
+    <p class="note">Trouvés par mots-clés (pâtisserie, coffret, traiteur, حلويات…). Pour en suivre un, ajoutez-le dans <code>competitors.yaml</code>.</p>
+    <div class="tablewrap"><table id="othersTable"></table></div>
+  </section>
+
+  <section id="ads">
+    <div class="bar">
+      <select id="adShop"></select>
+      <input type="search" id="adSearch" placeholder="Rechercher dans le texte…">
+      <select id="adSort">
+        <option value="days">Les plus anciennes d'abord (celles qui durent marchent)</option>
+        <option value="recent">Les plus récentes d'abord</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="adNew"> Nouvelles seulement</label>
+    </div>
+    <div class="bar" id="adCats"></div>
+    <p class="note" id="adCount"></p>
+    <div class="grid" id="adGrid"></div>
+  </section>
+
+  <section id="boxes">
+    <div class="bar">
+      <select id="bxShop"></select>
+      <input type="search" id="bxSearch" placeholder="Rechercher un produit…">
+      <select id="bxSort">
+        <option value="price">Prix croissant</option>
+        <option value="-price">Prix décroissant</option>
+        <option value="per_piece">Prix par pièce</option>
+        <option value="per_kg">Prix au kilo</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="bxOnly" checked> Coffrets, boîtes et plateaux seulement</label>
+    </div>
+    <p class="note" id="bxCount"></p>
+    <div class="grid" id="bxGrid"></div>
+  </section>
+
+  <section id="stopped">
+    <p class="note">Publicités vues lors de la collecte précédente et qui ne tournent plus. Coupée vite = elle ne marchait pas ; coupée après des semaines = offre terminée.</p>
+    <div class="tablewrap"><table id="stoppedTable"></table></div>
+  </section>
+
+  <section id="status">
+    <p class="note">Chaque jour, le robot lit les boutiques en ligne et la bibliothèque publicitaire de Meta (Tunisie).</p>
+    <div class="tablewrap"><table id="logTable"></table></div>
+  </section>
+</main>
+<footer>Données publiques : bibliothèque publicitaire Meta et sites des pâtisseries. Mise à jour automatique chaque jour.</footer>
+
+<script src="data.js"></script>
+<script>
+const D = window.DATA || {shops: [], ads: [], stopped: [], products: [], log: []};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const money = v => v == null ? "—" : Number(v).toLocaleString("fr-FR", {maximumFractionDigits: 3}) + " DT";
+const days = d => d == null ? "" : d === 0 ? "lancée aujourd'hui" : d === 1 ? "depuis 1 jour" : `depuis ${d} jours`;
+const fmtDate = s => s ? new Date(s + "T12:00:00").toLocaleDateString("fr-FR", {day: "numeric", month: "short", year: "numeric"}) : "";
+const tracked = new Set(D.shops.map(s => s.name));
+const label = a => a.shop || a.advertiser;
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+$("#updated").textContent = D.updated ? `Mis à jour le ${D.updated}` : "Pas encore de données : lancez une collecte.";
+
+// tabs (kept in the address, so a refresh stays on the same tab)
+function show(t) {
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("main section").forEach(s => s.classList.toggle("on", s.id === t));
+  history.replaceState(null, "", "#" + t);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => show(b.dataset.t));
+const fromHash = () => { const t = location.hash.slice(1); if (t && document.getElementById(t)) show(t); };
+fromHash();
+addEventListener("hashchange", fromHash);
+
+// ---------- overview ----------
+const others = {};
+for (const a of D.ads.filter(a => !a.shop)) {
+  const o = others[a.advertiser] ||= {name: a.advertiser, page: a.page_url, ads: 0, new: 0, longest: 0, cats: {}};
+  o.ads++; o.new += a.new ? 1 : 0; o.longest = Math.max(o.longest, a.days || 0);
+  a.categories.filter(c => c !== "Promo").forEach(c => o.cats[c] = (o.cats[c] || 0) + 1);
+}
+const otherList = Object.values(others).sort((a, b) => b.ads - a.ads || b.longest - a.longest);
+const comp = D.shops.filter(s => !s.own);
+$("#kpis").innerHTML = [
+  [D.ads.length, "publicités pâtisserie actives"],
+  [comp.reduce((n, s) => n + s.ads, 0), "de vos concurrents suivis"],
+  [D.ads.filter(a => a.new).length, "nouvelles cette semaine"],
+  [otherList.length, "autres annonceurs pâtisserie"],
+  [D.products.filter(p => p.box).length, "coffrets en vente en ligne"],
+].map(([v, t]) => `<div class="kpi"><b>${v}</b><span>${t}</span></div>`).join("");
+
+const topCats = cats => Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([c]) => `<span class="tag">${esc(c)}</span>`).join("");
+$("#shopsTable").innerHTML = `<tr><th>Pâtisserie</th><th>Pubs actives</th><th>Nouvelles (7 j)</th><th>Plus ancienne</th><th>Arrêtées</th><th>Coffrets en ligne</th><th>Ce qu'elle pousse</th></tr>` +
+  D.shops.map(s => {
+    const cats = {};
+    D.ads.filter(a => a.shop === s.name).forEach(a => a.categories.filter(c => c !== "Promo").forEach(c => cats[c] = (cats[c] || 0) + 1));
+    const box = s.boxes ? `${s.boxes} <span class="note">(${money(s.box_from)} → ${money(s.box_to)})</span>` : (s.url ? "—" : `<span class="note">pas de prix en ligne</span>`);
+    return `<tr class="${s.own ? "own" : ""}"><td><b>${esc(s.name)}</b> ${s.own ? '<span class="tag you">Vous</span>' : ""}</td>
+      <td class="n">${s.ads ? `<a href="#ads" data-shop="${esc(s.name)}" class="goads">${s.ads}</a>` : "0"}</td><td class="n">${s.new_ads || "—"}</td>
+      <td class="n">${s.longest != null ? s.longest + " j" : "—"}</td><td class="n">${s.stopped || "—"}</td><td>${box}</td><td>${topCats(cats) || `<span class="note">${s.ads ? "type non détecté" : "aucune pub active"}</span>`}</td></tr>`;
+  }).join("");
+
+$("#othersTable").innerHTML = otherList.length ? `<tr><th>Annonceur</th><th>Pubs actives</th><th>Nouvelles (7 j)</th><th>Plus ancienne</th><th>Ce qu'il pousse</th></tr>` +
+  otherList.map(o => `<tr><td><b dir="auto">${esc(o.name)}</b>${safeUrl(o.page) ? ` · <a href="${esc(o.page)}" target="_blank" rel="noopener">page</a>` : ""}</td>
+    <td class="n"><a href="#ads" data-shop="${esc(o.name)}" class="goads">${o.ads}</a></td><td class="n">${o.new || "—"}</td><td class="n">${o.longest ? o.longest + " j" : "—"}</td><td>${topCats(o.cats)}</td></tr>`).join("")
+  : `<tr><td class="note">Aucun autre annonceur trouvé pour l'instant.</td></tr>`;
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.goads");
+  if (!a) return;
+  e.preventDefault();
+  $("#adShop").value = a.dataset.shop;
+  renderAds(); show("ads"); scrollTo(0, 0);
+});
+
+// ---------- ads ----------
+const shopNames = [...new Set(D.ads.map(label))].sort((a, b) => a.localeCompare(b, "fr"));
+$("#adShop").innerHTML = `<option value="">Toutes les pâtisseries</option><option value="@tracked">Concurrents suivis</option><option value="@own">Vous (Maison L'Orchidée)</option><option value="@others">Autres annonceurs</option>` +
+  shopNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+const allCats = [...new Set(D.ads.flatMap(a => a.categories))];
+let adCat = "";
+$("#adCats").innerHTML = `<button class="chip on" data-c="">Tout</button>` + allCats.map(c => `<button class="chip" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+$("#adCats").onclick = e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  adCat = b.dataset.c;
+  document.querySelectorAll("#adCats .chip").forEach(x => x.classList.toggle("on", x === b));
+  renderAds();
+};
+
+function adCard(a) {
+  const offer = a.new_price ? `<div class="price">${money(a.new_price)}${a.old_price ? `<s>${money(a.old_price)}</s>` : ""}</div>` : (a.prices ? `<div class="meta">Prix cités : ${esc(a.prices)} DT</div>` : "");
+  const tags = (a.own ? '<span class="tag you">Vous</span>' : a.tracked ? '<span class="tag teal">Suivi</span>' : "") + (a.new ? '<span class="tag new">Nouvelle</span>' : "") +
+    a.categories.map(c => `<span class="tag ${c === "Promo" ? "red" : ""}">${esc(c)}</span>`).join("") + (a.discounts ? `<span class="tag red">${esc(a.discounts)}</span>` : "");
+  const site = safeUrl(a.landing) && !/fb\.me|facebook\.com/.test(a.landing) ? `<a href="${esc(a.landing)}" target="_blank" rel="noopener">Site</a>` : "";
+  return `<div class="card ${a.own ? "own" : ""}">
+    <div class="img">${a.image ? `<img loading="lazy" src="${esc(a.image)}" alt="Visuel de la publicité ${esc(label(a))}">` : "vidéo ou visuel non disponible"}</div>
+    <div class="body">
+      <div class="who" dir="auto">${esc(label(a))}</div>
+      <div class="meta">${days(a.days)}${a.started ? " · " + fmtDate(a.started) : ""}</div>
+      <div>${tags}</div>${offer}
+      <div class="txt" dir="auto">${esc(a.text)}</div>
+      ${a.text && a.text.length > 220 ? '<button class="more">Lire tout</button>' : ""}
+      <div class="links"><a href="${esc(safeUrl(a.link))}" target="_blank" rel="noopener">Voir la pub</a>${safeUrl(a.page_url) ? `<a href="${esc(a.page_url)}" target="_blank" rel="noopener">Page Facebook</a>` : ""}${site}</div>
+    </div></div>`;
+}
+function renderAds() {
+  const shop = $("#adShop").value, q = $("#adSearch").value.trim().toLowerCase(), onlyNew = $("#adNew").checked;
+  const list = D.ads.filter(a =>
+    (!shop || (shop === "@tracked" ? a.tracked : shop === "@own" ? a.own : shop === "@others" ? !a.shop : label(a) === shop)) &&
+    (!adCat || a.categories.includes(adCat)) && (!onlyNew || a.new) &&
+    (!q || (a.text + " " + a.advertiser).toLowerCase().includes(q)));
+  list.sort($("#adSort").value === "days" ? (a, b) => (b.days ?? -1) - (a.days ?? -1) : (a, b) => (a.days ?? 1e9) - (b.days ?? 1e9));
+  $("#adCount").textContent = `${list.length} publicité${list.length > 1 ? "s" : ""}`;
+  $("#adGrid").innerHTML = list.length ? list.map(adCard).join("") : '<div class="empty">Aucune publicité pour ce filtre.</div>';
+}
+["#adShop", "#adSort", "#adNew"].forEach(s => $(s).onchange = renderAds);
+$("#adSearch").oninput = renderAds;
+document.addEventListener("click", e => {
+  const b = e.target.closest(".more"); if (!b) return;
+  const t = b.previousElementSibling; t.classList.toggle("open");
+  b.textContent = t.classList.contains("open") ? "Réduire" : "Lire tout";
+});
+renderAds();
+
+// ---------- boxes & prices ----------
+const prodShops = [...new Set(D.products.map(p => p.shop))];
+$("#bxShop").innerHTML = `<option value="">Toutes les boutiques</option>` + prodShops.map(n => `<option>${esc(n)}</option>`).join("");
+function renderBoxes() {
+  const shop = $("#bxShop").value, q = $("#bxSearch").value.trim().toLowerCase(), only = $("#bxOnly").checked, sort = $("#bxSort").value;
+  const key = sort.replace("-", "");
+  let list = D.products.filter(p => (!shop || p.shop === shop) && (!only || p.box) && (!q || p.name.toLowerCase().includes(q)));
+  if (key !== "price") list = list.filter(p => p[key] != null);
+  list.sort((a, b) => sort.startsWith("-") ? b[key] - a[key] : a[key] - b[key]);
+  const hidden = key !== "price" ? " (ceux dont le nombre de pièces ou le poids est indiqué)" : "";
+  $("#bxCount").textContent = `${list.length} produit${list.length > 1 ? "s" : ""}${hidden}`;
+  const weight = g => g >= 1000 ? String(g / 1000).replace(".", ",") + " kg" : g + " g";
+  $("#bxGrid").innerHTML = list.length ? list.map(p => `<div class="card">
+    <div class="img">${safeUrl(p.image) ? `<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}">` : "pas d'image"}</div>
+    <div class="body">
+      <div class="meta">${esc(p.shop)}</div>
+      <div class="who" dir="auto">${esc(p.name)}</div>
+      <div class="price">${money(p.price)}${p.regular && p.regular > p.price ? `<s>${money(p.regular)}</s>` : ""}</div>
+      <div>${p.new ? '<span class="tag new">Nouveau</span>' : ""}${p.was ? `<span class="tag red">avant ${money(p.was)}</span>` : ""}${p.discount ? `<span class="tag red">-${Math.round(p.discount)} %</span>` : ""}${p.categories.filter(c => c !== "Promo").map(c => `<span class="tag">${esc(c)}</span>`).join("")}</div>
+      <div class="meta">${p.pieces ? `${p.pieces} pièces · <b>${money(p.per_piece)}</b> la pièce` : ""}${p.pieces && p.grams ? " · " : ""}${p.grams ? `${weight(p.grams)} · <b>${money(p.per_kg)}</b> le kilo` : ""}</div>
+      <div class="links"><a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">Voir sur le site</a></div>
+    </div></div>`).join("") : '<div class="empty">Aucun produit pour ce filtre.</div>';
+}
+["#bxShop", "#bxSort", "#bxOnly"].forEach(s => $(s).onchange = renderBoxes);
+$("#bxSearch").oninput = renderBoxes;
+renderBoxes();
+
+// ---------- stopped ----------
+$("#stoppedTable").innerHTML = D.stopped.length ? `<tr><th>Annonceur</th><th>A tourné</th><th>Type</th><th>Texte</th></tr>` +
+  D.stopped.sort((a, b) => (b.days ?? 0) - (a.days ?? 0)).map(s => `<tr><td><b dir="auto">${esc(s.shop || s.advertiser)}</b>${tracked.has(s.shop) ? ' <span class="tag teal">Suivi</span>' : ""}</td>
+    <td class="n">${s.days != null ? s.days + " j" : "—"}</td><td>${s.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</td><td dir="auto" style="max-width:520px">${esc(s.text.slice(0, 180))}${s.text.length > 180 ? "…" : ""}</td></tr>`).join("")
+  : `<tr><td class="note">Rien pour l'instant : il faut au moins deux collectes pour voir les publicités arrêtées.</td></tr>`;
+
+// ---------- status ----------
+$("#logTable").innerHTML = `<tr><th>Boutique</th><th>Lecture du site</th><th>Produits</th><th>Dernière collecte</th></tr>` +
+  D.log.map(l => `<tr><td><b>${esc(l.shop)}</b></td><td class="${l.method ? "ok" : "ko"}">${l.method ? "✓ " + esc(l.method) : esc(l.error || "échec")}</td>
+    <td class="n">${l.products ? `${l.in_stock} en stock / ${l.products}` : "—"}</td><td class="n">${esc(l.day || "—")}</td></tr>`).join("") +
+  `<tr><td><b>Publicités Meta</b></td><td class="${D.ads_day ? "ok" : "ko"}">${D.ads_day ? "✓ bibliothèque publicitaire" : "pas encore collecté"}</td><td class="n">${D.ads.length} actives</td><td class="n">${esc(D.ads_day || "—")}</td></tr>`;
+</script>
+</body>
+</html>

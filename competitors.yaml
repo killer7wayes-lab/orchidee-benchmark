@@ -1,0 +1,47 @@
+# Maison L'Orchidée – competitor list. Edit freely, then the next run uses it.
+# name:    how the shop is shown in the dashboard
+# url:     online shop with prices (leave "" if prices are only in pictures / no shop: ads only)
+# fb_name: Facebook page name as shown in the Meta Ad Library (used to attach ads to the shop)
+# Tip: use the full name ("Pâtisserie Masmoudi", not "Masmoudi"): ads of other businesses with
+# the same family name (cosmetics, clothes...) would otherwise be counted as theirs.
+
+reference:
+  name: Maison L'Orchidée
+  url: ""                                   # no online shop with prices yet
+  fb_name: Maison L'Orchidée
+
+competitors:
+  - {name: Pâtisserie Masmoudi, url: https://masmoudi.tn,         fb_name: Pâtisserie Masmoudi}
+  - {name: Gourmandise,         url: https://gourmandise.com.tn,  fb_name: Gourmandise}
+  - {name: Le Gourmet,          url: "",                          fb_name: Le Gourmet}             # prices only in menu pictures
+  - {name: Pâtisserie Hachicha, url: "",                          fb_name: Pâtisserie Hachicha}
+  - {name: Les Galets,          url: "",                          fb_name: Les Galets}
+
+# Searched every day in the Meta Ad Library (Tunisia, active ads). Every pastry / caterer
+# advertiser found is kept; the ones not listed above show up as "other advertisers".
+ad_keywords:
+  - pâtisserie
+  - patisserie
+  - coffret
+  - traiteur
+  - wedding cake
+  - pièce montée
+  - gâteau anniversaire
+  - gâteau
+  - baklawa
+  - plateau salé
+  - chocolat
+  - حلويات
+  - مرطبات
+  - Gourmandise
+  - Masmoudi
+  - Le Gourmet
+  - Hachicha
+  - Les Galets
+  - Orchidée
+
+settings:
+  delay_seconds: [0.5, 1.2]      # random pause between requests to the same shop
+  parallel_shops: 4              # shops read at the same time
+  max_pages_generic: 600         # max product pages read per shop site when no API is available
+  ad_scrolls: 6                  # how far to scroll each Ad Library search
