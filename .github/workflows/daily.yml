@@ -39,7 +39,8 @@ jobs:
           if gh release download data -p orchidee.db.gz -D data --clobber; then
             gunzip -f data/orchidee.db.gz
           else
-            echo "No saved database yet: starting a new one"
+            echo "No saved database yet: starting from the first collection made on the PC (2026-11-27)"
+            cp seed/orchidee.db data/orchidee.db || echo "no seed either: starting a new database"
           fi
           ls -la data
       - name: Scrape boxes + ads
