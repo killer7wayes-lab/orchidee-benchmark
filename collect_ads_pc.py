@@ -40,6 +40,17 @@ def git(*args):
     return r.returncode == 0
 
 
+BOT_FILES = ["docs", "data/run.log", "data/methods.json"]   # produced and published by the GitHub job
+
+
+def sync():
+    """Get GitHub's latest version. The dashboard files are GitHub's: local copies (from a manual
+    run on the PC) are dropped so they never block the update; other local edits are kept."""
+    git("checkout", "--", *BOT_FILES)
+    git("clean", "-fdq", "--", *BOT_FILES)
+    return git("pull", "--rebase", "--autostash", "-q", "origin", "main")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-push", action="store_true")
@@ -51,7 +62,7 @@ def main():
 
     # latest competitor list and keywords (they may have been edited on GitHub)
     if not args.no_push:
-        git("pull", "--rebase", "--autostash", "-q", "origin", "main")
+        sync()
     cfg = yaml.safe_load((ROOT / "competitors.yaml").read_text(encoding="utf-8"))
 
     cards = scrape_pastry_ads(cfg, log)
@@ -74,7 +85,7 @@ def main():
     git("add", "-A", str(PC_ADS.relative_to(ROOT)))
     git("commit", "-q", "-m", f"PC ads {day}: {len(keep)} pastry ads")
     for _ in range(3):                      # the GitHub robot may have pushed meanwhile
-        git("pull", "--rebase", "-q", "origin", "main")
+        sync()
         if git("push", "-q", "origin", "main"):
             log("sent to GitHub: the dashboard updates in about 15 minutes")
             return 0
