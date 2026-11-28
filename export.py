@@ -33,13 +33,17 @@ def _ads(con, ref_name, tracked):
     cols = ("library_id, advertiser, competitor, started, text, prices, old_price, new_price, discounts, "
             "promo_words, link, page_url, landing, image")
     rows = [dict(r) for r in con.execute(f"SELECT {cols} FROM ads WHERE day=?", (ad_day,))]
-    # Facebook sometimes shows the robot far fewer ads than usual (a partial collection). Then an ad
-    # missing today is not proof it stopped: keep yesterday's ads as active and report nothing stopped.
-    prev_day = con.execute("SELECT MAX(day) FROM ads WHERE day < ?", (ad_day,)).fetchone()[0]
+    # Facebook never loads exactly the same ads twice (two searches 30 min apart: 279 then 250), so one
+    # miss is not proof an ad stopped. An ad missed today but seen at the previous collection stays
+    # active; it counts as stopped only once it has missed two collections in a row.
+    days = [r[0] for r in con.execute("SELECT DISTINCT day FROM ads WHERE day <= ? ORDER BY day DESC LIMIT 3",
+                                      (ad_day,))]
+    prev_day = days[1] if len(days) > 1 else None
+    before_day = days[2] if len(days) > 2 else None
     prev_count = con.execute("SELECT COUNT(*) FROM ads WHERE day=?", (prev_day,)).fetchone()[0] if prev_day else 0
     partial = bool(prev_count) and len(rows) < 0.8 * prev_count
-    if partial:
-        seen_today = {r["library_id"] for r in rows}
+    seen_today = {r["library_id"] for r in rows}
+    if prev_day:
         rows += [dict(r, carried=True) for r in con.execute(f"SELECT {cols} FROM ads WHERE day=?", (prev_day,))
                  if r["library_id"] not in seen_today]
     week_ago = (today - dt.timedelta(days=7)).isoformat()
@@ -60,20 +64,19 @@ def _ads(con, ref_name, tracked):
             "link": r["link"], "page_url": r["page_url"], "landing": r["landing"], "image": r["image"],
             "carried": bool(r.get("carried")),
         })
-    # ads seen on the previous collection day and gone today = stopped (only after a full collection)
+    # stopped = seen two collections ago, missed at the previous one AND today (and today is not partial)
     stopped = []
-    if prev_day and not partial:
-        live = {a["id"] for a in ads}
+    if before_day and not partial:
+        live = {a["id"] for a in ads}          # today + carried from the previous collection
         for r in con.execute("SELECT library_id, advertiser, competitor, started, text FROM ads WHERE day=?",
-                             (prev_day,)):
+                             (before_day,)):
             if r["library_id"] in live:
                 continue
             start = started_date(r["started"])
             stopped.append({"id": r["library_id"], "advertiser": r["advertiser"], "shop": r["competitor"] or "",
-                            "days": (dt.date.fromisoformat(prev_day) - start).days if start else None,
+                            "days": (dt.date.fromisoformat(before_day) - start).days if start else None,
                             "text": (r["text"] or "")[:300], "categories": categories(r["text"])})
-    return ads, stopped, ad_day, {"partial": partial, "seen_today": len(rows) - sum(a["carried"] for a in ads),
-                                  "seen_before": prev_count}
+    return ads, stopped, ad_day, {"partial": partial, "seen_today": len(seen_today), "seen_before": prev_count}
 
 
 def _products(con, names):

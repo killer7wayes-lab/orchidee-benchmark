@@ -125,7 +125,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
   </section>
 
   <section id="stopped">
-    <p class="note">Publicités vues lors de la collecte précédente et qui ne tournent plus. Coupée vite = elle ne marchait pas ; coupée après des semaines = offre terminée.</p>
+    <p class="note">Publicités absentes de deux collectes de suite (une seule absence ne suffit pas : Facebook ne montre jamais exactement les mêmes publicités). Coupée vite = elle ne marchait pas ; coupée après des semaines = offre terminée.</p>
     <div class="tablewrap"><table id="stoppedTable"></table></div>
   </section>
 
@@ -150,7 +150,7 @@ const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 
 $("#updated").textContent = D.updated ? `Mis à jour le ${D.updated}` : "Pas encore de données : lancez une collecte.";
 const chk = D.ad_check || {};
-const partialMsg = chk.partial ? `Collecte partielle aujourd'hui : Facebook a montré ${chk.seen_today} publicités au robot, contre ${chk.seen_before} la veille. Les publicités de la veille restent affichées comme actives, et aucune n'est comptée comme arrêtée.` : "";
+const partialMsg = chk.partial ? `Collecte partielle aujourd'hui : Facebook a montré ${chk.seen_today} publicités, contre ${chk.seen_before} la veille. Les publicités de la veille restent affichées comme actives, et aucune n'est comptée comme arrêtée.` : "";
 if (partialMsg) $("#updated").textContent += " · collecte partielle (voir État de la collecte)";
 
 // tabs (kept in the address, so a refresh stays on the same tab)
@@ -285,7 +285,7 @@ renderBoxes();
 $("#stoppedTable").innerHTML = D.stopped.length ? `<tr><th>Annonceur</th><th>A tourné</th><th>Type</th><th>Texte</th></tr>` +
   D.stopped.sort((a, b) => (b.days ?? 0) - (a.days ?? 0)).map(s => `<tr><td><b dir="auto">${esc(s.shop || s.advertiser)}</b>${tracked.has(s.shop) ? ' <span class="tag teal">Suivi</span>' : ""}</td>
     <td class="n">${s.days != null ? s.days + " j" : "—"}</td><td>${s.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</td><td dir="auto" style="max-width:520px">${esc(s.text.slice(0, 180))}${s.text.length > 180 ? "…" : ""}</td></tr>`).join("")
-  : `<tr><td class="note">${partialMsg || "Rien pour l'instant : il faut au moins deux collectes pour voir les publicités arrêtées."}</td></tr>`;
+  : `<tr><td class="note">${partialMsg || "Rien pour l'instant : une publicité compte comme arrêtée après deux collectes sans la voir (premiers résultats au 3e jour)."}</td></tr>`;
 
 // ---------- status ----------
 $("#logTable").innerHTML = `<tr><th>Boutique</th><th>Lecture du site</th><th>Produits</th><th>Dernière collecte</th></tr>` +
