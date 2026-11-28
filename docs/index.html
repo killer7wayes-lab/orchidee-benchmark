@@ -82,11 +82,14 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 <main class="wrap">
   <section id="overview" class="on">
     <div class="kpis" id="kpis"></div>
-    <h2>Concurrents suivis</h2>
-    <p class="note">Publicités Meta actives en Tunisie aujourd'hui, et coffrets vendus en ligne. Nouvelles = lancées dans les 7 derniers jours.</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+      <h2>Concurrents suivis</h2>
+      <a class="chip" style="text-decoration:none;margin-bottom:10px" href="https://github.com/killer7wayes-lab/orchidee-benchmark/edit/main/competitors.yaml" target="_blank" rel="noopener">✎ Gérer les concurrents</a>
+    </div>
+    <p class="note">Publicités Meta actives en Tunisie aujourd'hui, et coffrets vendus en ligne. Nouvelles = lancées dans les 7 derniers jours. Ajouter, supprimer ou masquer : bouton « Gérer les concurrents » (prise en compte à la prochaine collecte).</p>
     <div class="tablewrap"><table id="shopsTable"></table></div>
     <h2>Autres pâtisseries et traiteurs qui font de la publicité</h2>
-    <p class="note">Trouvés par mots-clés (pâtisserie, coffret, traiteur, حلويات…). Pour en suivre un, ajoutez-le dans <code>competitors.yaml</code>.</p>
+    <p class="note">Trouvés par mots-clés (pâtisserie, coffret, traiteur, حلويات…). Pour en suivre un ou le masquer : bouton « Gérer les concurrents ».</p>
     <div class="tablewrap"><table id="othersTable"></table></div>
   </section>
 

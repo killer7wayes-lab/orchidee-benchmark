@@ -8,6 +8,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
+from normalize import clean
 from pastry import BOX, box_size, categories, started_date
 
 LATEST = "day = (SELECT MAX(day) FROM {t} t2 WHERE t2.shop = {t}.shop)"
@@ -102,6 +103,10 @@ def export_site(con, cfg, site: Path):
     comps = cfg["competitors"]
     names = {ref["name"]} | {c["name"] for c in comps}
     ads, stopped, ad_day = _ads(con, ref["name"], {c["name"] for c in comps})
+    # advertisers the user chose to hide, and ads still attached to a shop removed from the list
+    ignored = {clean(a) for a in cfg.get("ignore_advertisers") or []}
+    keep = lambda a: clean(a["advertiser"]) not in ignored and (not a["shop"] or a["shop"] in names)
+    ads, stopped = [a for a in ads if keep(a)], [a for a in stopped if keep(a)]
     products = _products(con, names)
 
     shops = []

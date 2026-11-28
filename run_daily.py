@@ -130,9 +130,12 @@ def main():
                 from ads import save_images, scrape_ads
                 cards = scrape_ads(cfg.get("ad_keywords", []), st.get("ad_scrolls", 8), log=log)
                 all_shops = [cfg["reference"]] + cfg["competitors"]
+                ignored = {clean(a) for a in cfg.get("ignore_advertisers") or []}
                 keep = []
                 for c in cards:
                     c["competitor"] = attribute(c, all_shops)
+                    if clean(c["advertiser"]) in ignored and not c["competitor"]:
+                        continue
                     # tracked shops (and us) always; other advertisers only if they are pastry / caterers
                     if c["competitor"] or c["is_relevant"]:
                         keep.append(c)

@@ -1,6 +1,11 @@
-# Maison L'Orchidée – competitor list. Edit freely, then the next run uses it.
+# Maison L'Orchidée – competitor list. Edit freely: the next daily run uses it.
+#
+# ADD a competitor:    copy one line under "competitors:" and change it.
+# DELETE a competitor: delete its line.
+# HIDE an advertiser:  add its name under "ignore_advertisers:" (removes it from the dashboard).
+#
 # name:    how the shop is shown in the dashboard
-# url:     online shop with prices (leave "" if prices are only in pictures / no shop: ads only)
+# url:     online shop with prices ("" if prices are only in pictures / no shop: ads only)
 # fb_name: Facebook page name as shown in the Meta Ad Library (used to attach ads to the shop)
 # Tip: use the full name ("Pâtisserie Masmoudi", not "Masmoudi"): ads of other businesses with
 # the same family name (cosmetics, clothes...) would otherwise be counted as theirs.
@@ -11,14 +16,21 @@ reference:
   fb_name: Maison L'Orchidée
 
 competitors:
-  - {name: Pâtisserie Masmoudi, url: https://masmoudi.tn,         fb_name: Pâtisserie Masmoudi}
-  - {name: Gourmandise,         url: https://gourmandise.com.tn,  fb_name: Gourmandise}
-  - {name: Le Gourmet,          url: "",                          fb_name: Le Gourmet}             # prices only in menu pictures
-  - {name: Pâtisserie Hachicha, url: "",                          fb_name: Pâtisserie Hachicha}
-  - {name: Les Galets,          url: "",                          fb_name: Les Galets}
+  - {name: Pâtisserie Masmoudi,     url: https://masmoudi.tn,            fb_name: Pâtisserie Masmoudi}
+  - {name: Gourmandise,             url: https://gourmandise.com.tn,     fb_name: Gourmandise}
+  - {name: Pâtisserie Madame Rekik, url: https://patisserie-rekik.com,   fb_name: Pâtisserie Mme Rekik}   # La Marsa
+  - {name: Le Gourmet,              url: "",                             fb_name: Le Gourmet}             # prices only in menu pictures
+  - {name: Pâtisserie Hachicha,     url: "",                             fb_name: Pâtisserie Hachicha}
+  - {name: Les Galets,              url: "",                             fb_name: Les Galets}
+
+# Advertisers to leave out of the dashboard (exact Facebook page names, upper/lower case ignored)
+ignore_advertisers:
+  - Saïd Chocolats
+  - traiteur cts
 
 # Searched every day in the Meta Ad Library (Tunisia, active ads). Every pastry / caterer
 # advertiser found is kept; the ones not listed above show up as "other advertisers".
+# When you add a competitor, add its name here too so its ads are found.
 ad_keywords:
   - pâtisserie
   - patisserie
@@ -35,6 +47,7 @@ ad_keywords:
   - مرطبات
   - Gourmandise
   - Masmoudi
+  - Rekik
   - Le Gourmet
   - Hachicha
   - Les Galets
