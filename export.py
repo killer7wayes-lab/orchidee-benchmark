@@ -26,13 +26,22 @@ def _now():
 def _ads(con, ref_name, tracked):
     ad_day = con.execute("SELECT MAX(day) FROM ads").fetchone()[0]
     if not ad_day:
-        return [], [], None
+        return [], [], None, {}
     today = dt.date.fromisoformat(ad_day)
     first = dict(con.execute("SELECT library_id, MIN(day) FROM ads GROUP BY library_id").fetchall())
     first_run = con.execute("SELECT MIN(day) FROM ads").fetchone()[0]
-    rows = [dict(r) for r in con.execute(
-        "SELECT library_id, advertiser, competitor, started, text, prices, old_price, new_price, discounts, "
-        "promo_words, link, page_url, landing, image FROM ads WHERE day=?", (ad_day,))]
+    cols = ("library_id, advertiser, competitor, started, text, prices, old_price, new_price, discounts, "
+            "promo_words, link, page_url, landing, image")
+    rows = [dict(r) for r in con.execute(f"SELECT {cols} FROM ads WHERE day=?", (ad_day,))]
+    # Facebook sometimes shows the robot far fewer ads than usual (a partial collection). Then an ad
+    # missing today is not proof it stopped: keep yesterday's ads as active and report nothing stopped.
+    prev_day = con.execute("SELECT MAX(day) FROM ads WHERE day < ?", (ad_day,)).fetchone()[0]
+    prev_count = con.execute("SELECT COUNT(*) FROM ads WHERE day=?", (prev_day,)).fetchone()[0] if prev_day else 0
+    partial = bool(prev_count) and len(rows) < 0.8 * prev_count
+    if partial:
+        seen_today = {r["library_id"] for r in rows}
+        rows += [dict(r, carried=True) for r in con.execute(f"SELECT {cols} FROM ads WHERE day=?", (prev_day,))
+                 if r["library_id"] not in seen_today]
     week_ago = (today - dt.timedelta(days=7)).isoformat()
     ads = []
     for r in rows:
@@ -49,11 +58,11 @@ def _ads(con, ref_name, tracked):
             "text": r["text"], "prices": r["prices"], "old_price": r["old_price"], "new_price": r["new_price"],
             "discounts": r["discounts"], "promo": r["promo_words"], "categories": categories(r["text"]),
             "link": r["link"], "page_url": r["page_url"], "landing": r["landing"], "image": r["image"],
+            "carried": bool(r.get("carried")),
         })
-    # ads seen on the previous collection day and gone today = stopped
-    prev_day = con.execute("SELECT MAX(day) FROM ads WHERE day < ?", (ad_day,)).fetchone()[0]
+    # ads seen on the previous collection day and gone today = stopped (only after a full collection)
     stopped = []
-    if prev_day:
+    if prev_day and not partial:
         live = {a["id"] for a in ads}
         for r in con.execute("SELECT library_id, advertiser, competitor, started, text FROM ads WHERE day=?",
                              (prev_day,)):
@@ -63,7 +72,8 @@ def _ads(con, ref_name, tracked):
             stopped.append({"id": r["library_id"], "advertiser": r["advertiser"], "shop": r["competitor"] or "",
                             "days": (dt.date.fromisoformat(prev_day) - start).days if start else None,
                             "text": (r["text"] or "")[:300], "categories": categories(r["text"])})
-    return ads, stopped, ad_day
+    return ads, stopped, ad_day, {"partial": partial, "seen_today": len(rows) - sum(a["carried"] for a in ads),
+                                  "seen_before": prev_count}
 
 
 def _products(con, names):
@@ -102,7 +112,7 @@ def export_site(con, cfg, site: Path):
     ref = cfg["reference"]
     comps = cfg["competitors"]
     names = {ref["name"]} | {c["name"] for c in comps}
-    ads, stopped, ad_day = _ads(con, ref["name"], {c["name"] for c in comps})
+    ads, stopped, ad_day, ad_check = _ads(con, ref["name"], {c["name"] for c in comps})
     # advertisers the user chose to hide, and ads still attached to a shop removed from the list
     ignored = {clean(a) for a in cfg.get("ignore_advertisers") or []}
     keep = lambda a: clean(a["advertiser"]) not in ignored and (not a["shop"] or a["shop"] in names)
@@ -135,7 +145,7 @@ def export_site(con, cfg, site: Path):
                         if not s.get("url") else "pas encore collecté"})
 
     data = {
-        "updated": _now().strftime("%d/%m/%Y %H:%M"), "ads_day": ad_day or "",
+        "updated": _now().strftime("%d/%m/%Y %H:%M"), "ads_day": ad_day or "", "ad_check": ad_check,
         "reference": ref["name"], "shops": shops, "ads": ads, "stopped": stopped,
         "products": products, "log": log,
     }

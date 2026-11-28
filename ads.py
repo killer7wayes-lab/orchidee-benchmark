@@ -134,10 +134,13 @@ def scrape_ads(keywords, scrolls=8, log=print, headless=True):
     return list(found.values())
 
 
-def save_images(cards, folder: Path, log=print):
-    """Download each ad's main image to docs/ads/<id>.jpg; remove images of ads no longer active."""
+def save_images(cards, folder: Path, log=print, also_keep=()):
+    """Download each ad's main image to docs/ads/<id>.jpg; remove images of ads no longer active.
+
+    also_keep: ad ids seen recently but missing today (a partial collection may skip them),
+    whose images must stay for the dashboard."""
     folder.mkdir(parents=True, exist_ok=True)
-    keep = set()
+    keep = {f"{i}.jpg" for i in also_keep}
     for c in cards:
         c["image"] = ""
         src = c.get("img_src")
@@ -157,4 +160,4 @@ def save_images(cards, folder: Path, log=print):
     for old in folder.glob("*.jpg"):
         if old.name not in keep:
             old.unlink()
-    log(f"  ad images saved: {len(keep)}")
+    log(f"  ad images kept: {len(keep)}")

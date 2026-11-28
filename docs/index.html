@@ -149,6 +149,9 @@ const label = a => a.shop || a.advertiser;
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
 
 $("#updated").textContent = D.updated ? `Mis à jour le ${D.updated}` : "Pas encore de données : lancez une collecte.";
+const chk = D.ad_check || {};
+const partialMsg = chk.partial ? `Collecte partielle aujourd'hui : Facebook a montré ${chk.seen_today} publicités au robot, contre ${chk.seen_before} la veille. Les publicités de la veille restent affichées comme actives, et aucune n'est comptée comme arrêtée.` : "";
+if (partialMsg) $("#updated").textContent += " · collecte partielle (voir État de la collecte)";
 
 // tabs (kept in the address, so a refresh stays on the same tab)
 function show(t) {
@@ -282,13 +285,13 @@ renderBoxes();
 $("#stoppedTable").innerHTML = D.stopped.length ? `<tr><th>Annonceur</th><th>A tourné</th><th>Type</th><th>Texte</th></tr>` +
   D.stopped.sort((a, b) => (b.days ?? 0) - (a.days ?? 0)).map(s => `<tr><td><b dir="auto">${esc(s.shop || s.advertiser)}</b>${tracked.has(s.shop) ? ' <span class="tag teal">Suivi</span>' : ""}</td>
     <td class="n">${s.days != null ? s.days + " j" : "—"}</td><td>${s.categories.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</td><td dir="auto" style="max-width:520px">${esc(s.text.slice(0, 180))}${s.text.length > 180 ? "…" : ""}</td></tr>`).join("")
-  : `<tr><td class="note">Rien pour l'instant : il faut au moins deux collectes pour voir les publicités arrêtées.</td></tr>`;
+  : `<tr><td class="note">${partialMsg || "Rien pour l'instant : il faut au moins deux collectes pour voir les publicités arrêtées."}</td></tr>`;
 
 // ---------- status ----------
 $("#logTable").innerHTML = `<tr><th>Boutique</th><th>Lecture du site</th><th>Produits</th><th>Dernière collecte</th></tr>` +
   D.log.map(l => `<tr><td><b>${esc(l.shop)}</b></td><td class="${l.method ? "ok" : "ko"}">${l.method ? "✓ " + esc(l.method) : esc(l.error || "échec")}</td>
     <td class="n">${l.products ? `${l.in_stock} en stock / ${l.products}` : "—"}</td><td class="n">${esc(l.day || "—")}</td></tr>`).join("") +
-  `<tr><td><b>Publicités Meta</b></td><td class="${D.ads_day ? "ok" : "ko"}">${D.ads_day ? "✓ bibliothèque publicitaire" : "pas encore collecté"}</td><td class="n">${D.ads.length} actives</td><td class="n">${esc(D.ads_day || "—")}</td></tr>`;
+  `<tr><td><b>Publicités Meta</b></td><td class="${D.ads_day && !chk.partial ? "ok" : "ko"}">${!D.ads_day ? "pas encore collecté" : chk.partial ? esc(partialMsg) : "✓ bibliothèque publicitaire"}</td><td class="n">${D.ads.length} actives</td><td class="n">${esc(D.ads_day || "—")}</td></tr>`;
 </script>
 </body>
 </html>

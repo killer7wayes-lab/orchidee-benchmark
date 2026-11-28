@@ -139,7 +139,10 @@ def main():
                     # tracked shops (and us) always; other advertisers only if they are pastry / caterers
                     if c["competitor"] or c["is_relevant"]:
                         keep.append(c)
-                save_images(keep, SITE / "ads", log=log)
+                # images of ads seen in the last 3 days stay (a partial collection may have missed them)
+                since = (dt.date.today() - dt.timedelta(days=3)).isoformat()
+                recent = [r[0] for r in con.execute("SELECT DISTINCT library_id FROM ads WHERE day >= ?", (since,))]
+                save_images(keep, SITE / "ads", log=log, also_keep=recent)
                 if keep:
                     con.execute("DELETE FROM ads WHERE day=?", (day,))
                 for c in keep:
