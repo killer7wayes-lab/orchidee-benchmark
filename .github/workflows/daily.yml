@@ -1,12 +1,14 @@
 name: Daily competitor scrape
 
 on:
+  # Normally started by the PC sending its ads (data/pc_ads/, every morning). This daily run is
+  # the backup for days the PC stays off: it then collects the ads itself (GitHub sees fewer).
   schedule:
-    - cron: "43 4 * * *"      # every day ~05:43 Tunis time
+    - cron: "43 13 * * *"     # every day ~14:43 Tunis time
   workflow_dispatch: {}        # "Run workflow" button for a manual run
-  push:                        # also runs when the code or the competitor list is changed
+  push:                        # also runs when the PC sends ads, or the code / competitor list changes
     branches: [main]
-    paths: ["**.py", "competitors.yaml", "requirements.txt", ".github/workflows/daily.yml"]
+    paths: ["**.py", "competitors.yaml", "requirements.txt", ".github/workflows/daily.yml", "data/pc_ads/**"]
 
 concurrency:
   group: scrape

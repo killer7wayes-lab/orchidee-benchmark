@@ -1,5 +1,6 @@
 .venv/
 __pycache__/
 data/discovery.json
+data/pc_collect.log
 data/*.db
 data/*.db.gz

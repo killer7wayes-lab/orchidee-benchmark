@@ -27,6 +27,7 @@ from prices import Scraper
 ROOT = Path(__file__).parent
 SITE = ROOT / "docs"
 LOG = ROOT / "data" / "run.log"
+PC_ADS = ROOT / "data" / "pc_ads"      # ads collected by the PC (see collect_ads_pc.py)
 _lock = threading.Lock()
 
 
@@ -57,6 +58,30 @@ def attribute(card, shops):
             if n and adv and (n == adv or n in adv or short_inside or squash(n) == squash(adv)):
                 return s["name"]
     return ""
+
+
+def scrape_pastry_ads(cfg, log=print):
+    """Active Meta ads (Tunisia) for every keyword, attributed to tracked shops."""
+    from ads import scrape_ads
+    st = cfg.get("settings", {})
+    cards = scrape_ads(cfg.get("ad_keywords", []), st.get("ad_scrolls", 8), log=log)
+    for c in cards:
+        c["competitor"] = attribute(c, [cfg["reference"]] + cfg["competitors"])
+    return cards
+
+
+def keep_relevant(cards, cfg):
+    """Tracked shops (and us) always; other advertisers only if pastry / caterers and not hidden."""
+    shops = [cfg["reference"]] + cfg["competitors"]
+    ignored = {clean(a) for a in cfg.get("ignore_advertisers") or []}
+    keep = []
+    for c in cards:
+        c["competitor"] = attribute(c, shops)          # again: the list may have changed since the PC ran
+        if clean(c["advertiser"]) in ignored and not c["competitor"]:
+            continue
+        if c["competitor"] or c["is_relevant"]:
+            keep.append(c)
+    return keep
 
 
 def main():
@@ -125,25 +150,23 @@ def main():
         futures = [pool.submit(work, s) for s in shops]
 
         if not args.no_ads:
-            log("[ads] Meta Ad Library (Tunisia) ...")
             try:
-                from ads import save_images, scrape_ads
-                cards = scrape_ads(cfg.get("ad_keywords", []), st.get("ad_scrolls", 8), log=log)
-                all_shops = [cfg["reference"]] + cfg["competitors"]
-                ignored = {clean(a) for a in cfg.get("ignore_advertisers") or []}
-                keep = []
-                for c in cards:
-                    c["competitor"] = attribute(c, all_shops)
-                    if clean(c["advertiser"]) in ignored and not c["competitor"]:
-                        continue
-                    # tracked shops (and us) always; other advertisers only if they are pastry / caterers
-                    if c["competitor"] or c["is_relevant"]:
-                        keep.append(c)
+                from ads import save_images
+                pc_file = PC_ADS / f"{day}.json"
+                if pc_file.exists():
+                    # collected today by the PC (Facebook shows a home connection all the ads)
+                    log(f"[ads] using the PC's collection {pc_file.name}")
+                    cards, from_pc = json.loads(pc_file.read_text(encoding="utf-8")), True
+                else:
+                    log("[ads] Meta Ad Library (Tunisia) ...")
+                    cards, from_pc = scrape_pastry_ads(cfg, log), False
+                keep = keep_relevant(cards, cfg)
                 # images of ads seen in the last 3 days stay (a partial collection may have missed them)
                 since = (dt.date.today() - dt.timedelta(days=3)).isoformat()
                 recent = [r[0] for r in con.execute("SELECT DISTINCT library_id FROM ads WHERE day >= ?", (since,))]
                 save_images(keep, SITE / "ads", log=log, also_keep=recent)
-                if keep:
+                # the PC's collection replaces the day; the robot's own (often partial) one only adds to it
+                if keep and from_pc:
                     con.execute("DELETE FROM ads WHERE day=?", (day,))
                 for c in keep:
                     con.execute("INSERT OR REPLACE INTO ads VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
@@ -151,7 +174,7 @@ def main():
                                  c["text"], c["prices"], c["old_price"], c["new_price"], c["discounts"],
                                  c["promo_words"], c["is_pack"], c["link"], c["page_url"], c["landing"], c["image"]))
                 con.commit()
-                log(f"[ads] {len(keep)} pastry ads saved ({len(cards)} seen)")
+                log(f"[ads] {len(keep)} pastry ads saved ({len(cards)} {'from the PC' if from_pc else 'seen'})")
             except Exception as e:
                 log(f"[ads] skipped: {type(e).__name__}: {str(e)[:200]}")
 
