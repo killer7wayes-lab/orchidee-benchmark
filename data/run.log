@@ -1,11 +1,32 @@
-08:54:46 === run 2026-12-07: 3 shop websites + pastry ads ===
-08:54:46 [ads] using the PC's collection 2026-12-07.json
-08:54:49    Pâtisserie Masmoudi: http {200: 2}
-08:55:08    Pâtisserie Madame Rekik: http {200: 7}
-08:55:38   ad images kept: 357
-08:55:38 [ads] 253 pastry ads saved (253 from the PC)
-08:55:38 [prices] Pâtisserie Masmoudi: shopify - 235 products, 192 in stock (3s)
-08:55:39 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (23s)
-09:02:32    Gourmandise: http {200: 73, 404: 23, 403: 193}
-09:02:32 [prices] Gourmandise: generic - 71 products, 70 in stock (466s)
-09:02:33 [done] dashboard: docs/index.html
+03:12:01 === run 2026-12-08: 3 shop websites + pastry ads ===
+03:12:01 [ads] Meta Ad Library (Tunisia) ...
+03:12:02   browser: bundled chromium
+03:12:05    Pâtisserie Masmoudi: http {200: 2}
+03:12:11   ads 'pâtisserie': 27 ads
+03:12:18    Pâtisserie Madame Rekik: http {200: 7}
+03:12:26   ads 'patisserie': 27 ads
+03:12:40   ads 'coffret': 28 ads
+03:12:54   ads 'traiteur': 26 ads
+03:13:09   ads 'wedding cake': 30 ads
+03:13:24   ads 'pièce montée': 30 ads
+03:13:40   ads 'gâteau anniversaire': 28 ads
+03:13:55   ads 'gâteau': 30 ads
+03:14:08   ads 'baklawa': 14 ads
+03:14:23   ads 'plateau salé': 30 ads
+03:14:37   ads 'chocolat': 28 ads
+03:14:52   ads 'حلويات': 29 ads
+03:15:06   ads 'مرطبات': 21 ads
+03:15:20   ads 'Gourmandise': 29 ads
+03:15:33   ads 'Masmoudi': 25 ads
+03:15:46   ads 'Rekik': 10 ads
+03:15:59   ads 'Le Gourmet': 24 ads
+03:16:11   ads 'Hachicha': 3 ads
+03:16:24   ads 'Les Galets': 8 ads
+03:16:38   ads 'Orchidée': 30 ads
+03:16:41   ad images kept: 344
+03:16:41 [ads] 82 pastry ads saved (419 seen)
+03:16:41 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (17s)
+03:16:41 [prices] Pâtisserie Masmoudi: shopify - 250 products, 207 in stock (4s)
+03:19:52    Gourmandise: http {200: 73, 404: 23, 403: 193}
+03:19:52 [prices] Gourmandise: generic - 71 products, 70 in stock (471s)
+03:19:52 [done] dashboard: docs/index.html
