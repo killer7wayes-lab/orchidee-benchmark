@@ -1,11 +1,32 @@
-07:37:35 === run 2026-12-13: 3 shop websites + pastry ads ===
-07:37:36 [ads] using the PC's collection 2026-12-13.json
-07:37:40    Pâtisserie Masmoudi: http {200: 2}
-07:37:53    Pâtisserie Madame Rekik: http {200: 7}
-07:37:53   ad images kept: 366
-07:37:53 [ads] 289 pastry ads saved (289 from the PC)
-07:37:53 [prices] Pâtisserie Masmoudi: shopify - 250 products, 205 in stock (4s)
-07:37:54 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (18s)
-07:45:21    Gourmandise: http {200: 73, 404: 23, 403: 193}
-07:45:21 [prices] Gourmandise: generic - 71 products, 70 in stock (466s)
-07:45:22 [done] dashboard: docs/index.html
+04:37:26 === run 2026-12-14: 3 shop websites + pastry ads ===
+04:37:26 [ads] Meta Ad Library (Tunisia) ...
+04:37:26   browser: bundled chromium
+04:37:28    Pâtisserie Masmoudi: http {200: 2}
+04:37:42    Pâtisserie Madame Rekik: http {200: 7}
+04:37:43   ads 'pâtisserie': 0 ads
+04:38:05   ads 'patisserie': 0 ads
+04:38:27   ads 'coffret': 0 ads
+04:38:50   ads 'traiteur': 0 ads
+04:39:12   ads 'wedding cake': 0 ads
+04:39:34   ads 'pièce montée': 0 ads
+04:39:56   ads 'gâteau anniversaire': 0 ads
+04:40:18   ads 'gâteau': 0 ads
+04:40:40   ads 'baklawa': 0 ads
+04:41:03   ads 'plateau salé': 0 ads
+04:41:25   ads 'chocolat': 0 ads
+04:41:47   ads 'حلويات': 0 ads
+04:42:09   ads 'مرطبات': 0 ads
+04:42:31   ads 'Gourmandise': 0 ads
+04:42:53   ads 'Masmoudi': 0 ads
+04:43:16   ads 'Rekik': 0 ads
+04:43:38   ads 'Le Gourmet': 0 ads
+04:44:00   ads 'Hachicha': 0 ads
+04:44:23   ads 'Les Galets': 0 ads
+04:44:45   ads 'Orchidée': 0 ads
+04:44:47   ad images kept: 329
+04:44:47 [ads] 0 pastry ads saved (0 seen)
+04:44:47 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (16s)
+04:44:47 [prices] Pâtisserie Masmoudi: shopify - 250 products, 205 in stock (2s)
+04:44:59    Gourmandise: http {200: 73, 404: 23, 403: 193}
+04:44:59 [prices] Gourmandise: generic - 71 products, 70 in stock (454s)
+04:45:00 [done] dashboard: docs/index.html
