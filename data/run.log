@@ -1,11 +1,32 @@
-10:59:42 === run 2026-12-15: 3 shop websites + pastry ads ===
-10:59:42 [ads] using the PC's collection 2026-12-15.json
-10:59:42   ad images kept: 397
-10:59:42 [ads] 274 pastry ads saved (274 from the PC)
-10:59:45    Pâtisserie Masmoudi: http {200: 2}
-10:59:45 [prices] Pâtisserie Masmoudi: shopify - 250 products, 204 in stock (3s)
-10:59:59    Pâtisserie Madame Rekik: http {200: 7}
-10:59:59 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (17s)
-11:06:45    Gourmandise: http {200: 73, 404: 23, 403: 193}
-11:06:45 [prices] Gourmandise: generic - 71 products, 70 in stock (423s)
-11:06:45 [done] dashboard: docs/index.html
+06:48:34 === run 2026-12-16: 3 shop websites + pastry ads ===
+06:48:34 [ads] Meta Ad Library (Tunisia) ...
+06:48:35   browser: bundled chromium
+06:48:37    Pâtisserie Masmoudi: http {200: 2}
+06:48:45   ads 'pâtisserie': 25 ads
+06:48:51    Pâtisserie Madame Rekik: http {200: 7}
+06:48:58   ads 'patisserie': 25 ads
+06:49:12   ads 'coffret': 28 ads
+06:49:26   ads 'traiteur': 26 ads
+06:49:44   ads 'wedding cake': 30 ads
+06:49:59   ads 'pièce montée': 29 ads
+06:50:12   ads 'gâteau anniversaire': 30 ads
+06:50:26   ads 'gâteau': 30 ads
+06:50:39   ads 'baklawa': 14 ads
+06:50:54   ads 'plateau salé': 28 ads
+06:51:08   ads 'chocolat': 29 ads
+06:51:21   ads 'حلويات': 28 ads
+06:51:34   ads 'مرطبات': 20 ads
+06:51:47   ads 'Gourmandise': 30 ads
+06:52:00   ads 'Masmoudi': 30 ads
+06:52:12   ads 'Rekik': 4 ads
+06:52:27   ads 'Le Gourmet': 30 ads
+06:52:40   ads 'Hachicha': 9 ads
+06:52:52   ads 'Les Galets': 2 ads
+06:53:05   ads 'Orchidée': 30 ads
+06:53:07   ad images kept: 363
+06:53:07 [ads] 88 pastry ads saved (416 seen)
+06:53:07 [prices] Pâtisserie Masmoudi: shopify - 250 products, 204 in stock (3s)
+06:53:08 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (16s)
+06:55:49    Gourmandise: http {200: 73, 404: 23, 403: 193}
+06:55:49 [prices] Gourmandise: generic - 71 products, 70 in stock (434s)
+06:55:49 [done] dashboard: docs/index.html
