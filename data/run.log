@@ -1,11 +1,11 @@
-17:55:23 === run 2026-12-19: 3 shop websites + pastry ads ===
-17:55:23 [ads] using the PC's collection 2026-12-19.json
-17:55:23   ad images kept: 399
-17:55:23 [ads] 288 pastry ads saved (288 from the PC)
-17:55:26    Pâtisserie Masmoudi: http {200: 2}
-17:55:26 [prices] Pâtisserie Masmoudi: shopify - 250 products, 203 in stock (3s)
-17:55:41    Pâtisserie Madame Rekik: http {200: 7}
-17:55:41 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (18s)
-18:03:13    Gourmandise: http {200: 73, 404: 23, 403: 193}
-18:03:13 [prices] Gourmandise: generic - 71 products, 70 in stock (470s)
-18:03:14 [done] dashboard: docs/index.html
+07:37:58 === run 2026-12-20: 3 shop websites + pastry ads ===
+07:37:58 [ads] using the PC's collection 2026-12-20.json
+07:38:00    Pâtisserie Masmoudi: http {200: 2}
+07:38:16    Pâtisserie Madame Rekik: http {200: 7}
+07:38:45   ad images kept: 397
+07:38:45 [ads] 317 pastry ads saved (317 from the PC)
+07:38:45 [prices] Pâtisserie Masmoudi: shopify - 250 products, 203 in stock (2s)
+07:38:45 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (18s)
+07:46:50    Gourmandise: http {200: 128, 404: 33, 403: 128}
+07:46:50 [prices] Gourmandise: generic - 126 products, 125 in stock (532s)
+07:46:51 [done] dashboard: docs/index.html
