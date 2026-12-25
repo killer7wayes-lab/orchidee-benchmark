@@ -1,32 +1,32 @@
-19:40:45 === run 2026-12-24: 3 shop websites + pastry ads ===
-19:40:45 [ads] Meta Ad Library (Tunisia) ...
-19:40:45   browser: bundled chromium
-19:40:47    Pâtisserie Masmoudi: http {200: 2}
-19:40:55   ads 'pâtisserie': 19 ads
-19:41:03    Pâtisserie Madame Rekik: http {200: 7}
-19:41:09   ads 'patisserie': 19 ads
-19:41:23   ads 'coffret': 28 ads
-19:41:38   ads 'traiteur': 24 ads
-19:41:53   ads 'wedding cake': 26 ads
-19:42:08   ads 'pièce montée': 26 ads
-19:42:22   ads 'gâteau anniversaire': 29 ads
-19:42:36   ads 'gâteau': 27 ads
-19:42:49   ads 'baklawa': 11 ads
-19:43:04   ads 'plateau salé': 30 ads
-19:43:18   ads 'chocolat': 27 ads
-19:43:32   ads 'حلويات': 27 ads
-19:43:46   ads 'مرطبات': 18 ads
-19:44:00   ads 'Gourmandise': 30 ads
-19:44:14   ads 'Masmoudi': 26 ads
-19:44:27   ads 'Rekik': 7 ads
-19:44:41   ads 'Le Gourmet': 30 ads
-19:44:54   ads 'Hachicha': 5 ads
-19:45:07   ads 'Les Galets': 10 ads
-19:45:21   ads 'Orchidée': 27 ads
-19:45:24   ad images kept: 362
-19:45:24 [ads] 86 pastry ads saved (395 seen)
-19:45:24 [prices] Pâtisserie Masmoudi: shopify - 245 products, 217 in stock (3s)
-19:45:24 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (18s)
-19:49:56    Gourmandise: http {200: 73, 404: 23, 403: 193}
-19:49:56 [prices] Gourmandise: generic - 71 products, 70 in stock (551s)
-19:49:57 [done] dashboard: docs/index.html
+19:28:51 === run 2026-12-25: 3 shop websites + pastry ads ===
+19:28:51 [ads] Meta Ad Library (Tunisia) ...
+19:28:51   browser: bundled chromium
+19:28:53    Pâtisserie Masmoudi: http {200: 2}
+19:29:01   ads 'pâtisserie': 16 ads
+19:29:09    Pâtisserie Madame Rekik: http {200: 7}
+19:29:14   ads 'patisserie': 16 ads
+19:29:27   ads 'coffret': 28 ads
+19:29:40   ads 'traiteur': 21 ads
+19:29:53   ads 'wedding cake': 27 ads
+19:30:07   ads 'pièce montée': 26 ads
+19:30:20   ads 'gâteau anniversaire': 29 ads
+19:30:34   ads 'gâteau': 27 ads
+19:30:47   ads 'baklawa': 11 ads
+19:31:00   ads 'plateau salé': 29 ads
+19:31:13   ads 'chocolat': 29 ads
+19:31:26   ads 'حلويات': 27 ads
+19:31:39   ads 'مرطبات': 18 ads
+19:31:52   ads 'Gourmandise': 30 ads
+19:32:05   ads 'Masmoudi': 30 ads
+19:32:18   ads 'Rekik': 7 ads
+19:32:31   ads 'Le Gourmet': 24 ads
+19:32:44   ads 'Hachicha': 7 ads
+19:32:56   ads 'Les Galets': 9 ads
+19:33:09   ads 'Orchidée': 26 ads
+19:33:11   ad images kept: 331
+19:33:11 [ads] 78 pastry ads saved (393 seen)
+19:33:11 [prices] Pâtisserie Masmoudi: shopify - 245 products, 213 in stock (2s)
+19:33:12 [prices] Pâtisserie Madame Rekik: woocommerce - 518 products, 518 in stock (19s)
+19:36:58    Gourmandise: http {200: 130, 404: 36, 403: 123}
+19:36:58 [prices] Gourmandise: generic - 128 products, 127 in stock (487s)
+19:36:59 [done] dashboard: docs/index.html
